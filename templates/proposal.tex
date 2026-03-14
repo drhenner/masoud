@@ -1,0 +1,236 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{parskip}
+\usepackage{lastpage}
+\usepackage{ragged2e}
+
+% ─── Brand Colors ───
+\definecolor{primary}{HTML}{1B3A5C}
+\definecolor{accent}{HTML}{2E86C1}
+\definecolor{lightgray}{HTML}{F2F4F6}
+\definecolor{darktext}{HTML}{2C3E50}
+\definecolor{midgray}{HTML}{7F8C8D}
+
+% ─── Hyperlink styling ───
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    pdfauthor={\VAR{company_name}},
+    pdftitle={\VAR{proposal_title}},
+}
+
+% ─── Section styling ───
+\titleformat{\section}
+    {\Large\bfseries\color{primary}}
+    {\thesection.}{0.5em}{}
+    [\vspace{-0.5em}\textcolor{accent}{\rule{\textwidth}{1pt}}]
+
+\titleformat{\subsection}
+    {\large\bfseries\color{primary}}
+    {\thesubsection}{0.5em}{}
+
+% ─── Header / Footer ───
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{midgray}\VAR{company_name}}
+\fancyhead[R]{\small\color{midgray}\VAR{proposal_title}}
+\fancyfoot[C]{\small\color{midgray}Page \thepage\ of \pageref{LastPage}}
+\fancyfoot[R]{\small\color{midgray}Confidential}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\begin{document}
+
+% ═══════════════════════════════════════
+%  COVER PAGE
+% ═══════════════════════════════════════
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2cm}
+
+\BLOCK{if logo_path}
+\includegraphics[width=4cm]{\VAR{logo_path}}\\[1.5cm]
+\BLOCK{else}
+{\Huge\bfseries\color{primary}\VAR{company_name}}\\[1.5cm]
+\BLOCK{endif}
+
+\textcolor{accent}{\rule{0.6\textwidth}{2pt}}\\[1cm]
+
+{\LARGE\bfseries\color{primary}\VAR{proposal_title}}\\[0.8cm]
+
+{\large\color{darktext}Prepared for}\\[0.3cm]
+{\Large\bfseries\color{primary}\VAR{client_name}}\\[0.5cm]
+
+\BLOCK{if client_company}
+{\large\color{darktext}\VAR{client_company}}\\[1cm]
+\BLOCK{endif}
+
+\textcolor{accent}{\rule{0.6\textwidth}{2pt}}\\[1.5cm]
+
+{\large\color{darktext}
+\begin{tabular}{rl}
+\textbf{Date:}       & \VAR{date} \\[0.3em]
+\textbf{Prepared by:} & \VAR{author_name} \\[0.3em]
+\BLOCK{if author_title}
+\textbf{Title:}      & \VAR{author_title} \\[0.3em]
+\BLOCK{endif}
+\BLOCK{if author_email}
+\textbf{Email:}      & \href{mailto:\VAR{author_email}}{\VAR{author_email}} \\[0.3em]
+\BLOCK{endif}
+\BLOCK{if author_phone}
+\textbf{Phone:}      & \VAR{author_phone} \\[0.3em]
+\BLOCK{endif}
+\end{tabular}
+}
+
+\vfill
+{\small\color{midgray}This document is confidential and intended solely for \VAR{client_name}.}
+\end{center}
+
+\newpage
+
+% ═══════════════════════════════════════
+%  TABLE OF CONTENTS
+% ═══════════════════════════════════════
+\tableofcontents
+\newpage
+
+% ═══════════════════════════════════════
+%  EXECUTIVE SUMMARY
+% ═══════════════════════════════════════
+\section{Executive Summary}
+
+\VAR{executive_summary}
+
+% ═══════════════════════════════════════
+%  PROJECT OVERVIEW
+% ═══════════════════════════════════════
+\section{Project Overview}
+
+\subsection{Background}
+\VAR{project_background}
+
+\subsection{Objectives}
+\begin{itemize}[leftmargin=1.5em]
+\BLOCK{for objective in objectives}
+    \item \VAR{objective}
+\BLOCK{endfor}
+\end{itemize}
+
+% ═══════════════════════════════════════
+%  SCOPE OF WORK
+% ═══════════════════════════════════════
+\section{Scope of Work}
+
+\BLOCK{for phase in phases}
+\subsection{\VAR{phase.name}}
+\VAR{phase.description}
+
+\BLOCK{if phase.deliverables}
+\textbf{Deliverables:}
+\begin{itemize}[leftmargin=1.5em]
+\BLOCK{for deliverable in phase.deliverables}
+    \item \VAR{deliverable}
+\BLOCK{endfor}
+\end{itemize}
+\BLOCK{endif}
+
+\BLOCK{endfor}
+
+% ═══════════════════════════════════════
+%  TIMELINE
+% ═══════════════════════════════════════
+\section{Timeline}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{lXr}
+\toprule
+\textbf{Phase} & \textbf{Description} & \textbf{Duration} \\
+\midrule
+\BLOCK{for phase in phases}
+\VAR{phase.name} & \VAR{phase.timeline_summary} & \VAR{phase.duration} \\
+\BLOCK{endfor}
+\midrule
+\textbf{Total} & & \textbf{\VAR{total_duration}} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ═══════════════════════════════════════
+%  INVESTMENT
+% ═══════════════════════════════════════
+\section{Investment}
+
+\begin{center}
+\begin{tabularx}{\textwidth}{Xr}
+\toprule
+\textbf{Item} & \textbf{Cost} \\
+\midrule
+\BLOCK{for item in pricing}
+\VAR{item.description} & \VAR{item.cost} \\
+\BLOCK{endfor}
+\midrule
+\textbf{Total Investment} & \textbf{\VAR{total_cost}} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\BLOCK{if payment_terms}
+\subsection{Payment Terms}
+\VAR{payment_terms}
+\BLOCK{endif}
+
+% ═══════════════════════════════════════
+%  TERMS & CONDITIONS
+% ═══════════════════════════════════════
+\BLOCK{if terms_and_conditions}
+\section{Terms \& Conditions}
+
+\begin{enumerate}[leftmargin=1.5em]
+\BLOCK{for term in terms_and_conditions}
+    \item \VAR{term}
+\BLOCK{endfor}
+\end{enumerate}
+\BLOCK{endif}
+
+% ═══════════════════════════════════════
+%  ABOUT US
+% ═══════════════════════════════════════
+\BLOCK{if about_us}
+\section{About \VAR{company_name}}
+\VAR{about_us}
+\BLOCK{endif}
+
+% ═══════════════════════════════════════
+%  ACCEPTANCE
+% ═══════════════════════════════════════
+\section{Acceptance}
+
+By signing below, \VAR{client_name} agrees to the terms outlined in this proposal.
+
+\vspace{2cm}
+
+\begin{tabularx}{\textwidth}{XX}
+\textbf{For \VAR{client_name}:} & \textbf{For \VAR{company_name}:} \\[2cm]
+\rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\
+Signature & Signature \\[1.5cm]
+\rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\
+Name & Name \\[1.5cm]
+\rule{6cm}{0.4pt} & \rule{6cm}{0.4pt} \\
+Date & Date \\
+\end{tabularx}
+
+\end{document}

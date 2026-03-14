@@ -1,0 +1,204 @@
+$document-metadata.latex()$
+$passoptions.latex()$
+\documentclass[
+  11pt,
+$if(papersize)$
+  $papersize$paper,
+$else$
+  a4paper,
+$endif$
+$for(classoption)$
+  $classoption$$sep$,
+$endfor$
+]{article}
+
+% ─── Core packages ───
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{parskip}
+\usepackage{lastpage}
+\usepackage{ragged2e}
+\usepackage{amsmath,amssymb}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{fancyvrb}
+
+$-- Pandoc-generated font/language/etc. settings
+$fonts.latex()$
+$font-settings.latex()$
+$common.latex()$
+
+% ─── Brand Colors ───
+\definecolor{primary}{HTML}{1B3A5C}
+\definecolor{accent}{HTML}{2E86C1}
+\definecolor{lightgray}{HTML}{F2F4F6}
+\definecolor{darktext}{HTML}{2C3E50}
+\definecolor{midgray}{HTML}{7F8C8D}
+
+% ─── Hyperlink styling ───
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=accent,
+    citecolor=primary,
+    pdftitle={$if(title)$$title$$endif$},
+    pdfauthor={$if(author)$$for(author)$$author$$sep$, $endfor$$endif$},
+}
+
+% ─── Section styling (matches proposal template) ───
+$if(numbersections)$
+\setcounter{secnumdepth}{$if(secnumdepth)$$secnumdepth$$else$3$endif$}
+$else$
+\setcounter{secnumdepth}{-\maxdimen}
+$endif$
+
+\titleformat{\section}
+    {\Large\bfseries\color{primary}}
+    {\thesection.}{0.5em}{}
+    [\vspace{-0.5em}\textcolor{accent}{\rule{\textwidth}{1pt}}]
+
+\titleformat{\subsection}
+    {\large\bfseries\color{primary}}
+    {\thesubsection}{0.5em}{}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{primary}}
+    {\thesubsubsection}{0.5em}{}
+
+% ─── Header / Footer ───
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{midgray}$if(company)$$company$$else$$if(author)$$for(author)$$author$$sep$, $endfor$$endif$$endif$}
+\fancyhead[R]{\small\color{midgray}$if(title)$$title$$endif$}
+\fancyfoot[C]{\small\color{midgray}Page \thepage\ of \pageref{LastPage}}
+$if(confidential)$
+\fancyfoot[R]{\small\color{midgray}Confidential}
+$endif$
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ─── Code block styling ───
+$if(highlighting-macros)$
+$highlighting-macros$
+\renewcommand{\Highlighting}[1]{%
+  \begin{Verbatim}[commandchars=\\\{\},frame=leftline,framerule=2pt,rulecolor=\color{accent},xleftmargin=1em,fontsize=\small]
+  #1
+  \end{Verbatim}
+}
+$endif$
+
+% ─── Tight list support ───
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+$for(header-includes)$
+$header-includes$
+$endfor$
+
+% ─── Title and metadata ───
+$if(title)$
+\title{$title$}
+$endif$
+\author{$for(author)$$author$$sep$ \and $endfor$}
+\date{$if(date)$$date$$else$\today$endif$}
+
+\begin{document}
+
+% ═══════════════════════════════════════
+%  COVER PAGE
+% ═══════════════════════════════════════
+$if(title)$
+\thispagestyle{empty}
+\begin{center}
+\vspace*{2cm}
+
+$if(logo)$
+\includegraphics[width=4cm]{$logo$}\\[1.5cm]
+$else$
+$if(company)$
+{\Huge\bfseries\color{primary}$company$}\\[1.5cm]
+$endif$
+$endif$
+
+\textcolor{accent}{\rule{0.6\textwidth}{2pt}}\\[1cm]
+
+{\LARGE\bfseries\color{primary}$title$}\\[0.5cm]
+
+$if(subtitle)$
+{\large\color{darktext}$subtitle$}\\[0.8cm]
+$endif$
+
+$if(recipient)$
+{\large\color{darktext}Prepared for}\\[0.3cm]
+{\Large\bfseries\color{primary}$recipient$}\\[1cm]
+$endif$
+
+\textcolor{accent}{\rule{0.6\textwidth}{2pt}}\\[1.5cm]
+
+{\large\color{darktext}
+\begin{tabular}{rl}
+$if(date)$
+\textbf{Date:}       & $date$ \\[0.3em]
+$endif$
+$if(author)$
+\textbf{Author:}     & $for(author)$$author$$sep$, $endfor$ \\[0.3em]
+$endif$
+$if(author-title)$
+\textbf{Title:}      & $author-title$ \\[0.3em]
+$endif$
+$if(email)$
+\textbf{Email:}      & \href{mailto:$email$}{$email$} \\[0.3em]
+$endif$
+$if(phone)$
+\textbf{Phone:}      & $phone$ \\[0.3em]
+$endif$
+\end{tabular}
+}
+
+$if(confidential)$
+\vfill
+{\small\color{midgray}This document is confidential.$if(recipient)$ Intended solely for $recipient$.$endif$}
+$endif$
+
+\end{center}
+\newpage
+$endif$
+
+% ═══════════════════════════════════════
+%  TABLE OF CONTENTS
+% ═══════════════════════════════════════
+$if(toc)$
+{
+\hypersetup{linkcolor=primary}
+\setcounter{tocdepth}{$if(toc-depth)$$toc-depth$$else$3$endif$}
+\tableofcontents
+}
+\newpage
+$endif$
+
+$for(include-before)$
+$include-before$
+
+$endfor$
+
+% ═══════════════════════════════════════
+%  BODY
+% ═══════════════════════════════════════
+$body$
+
+$for(include-after)$
+$include-after$
+
+$endfor$
+
+\end{document}

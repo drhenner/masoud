@@ -1,0 +1,77 @@
+{
+    "output_filename": "doe_industries_proposal",
+
+    "company_name": "Acme Consulting",
+    "logo_path": "",
+    "author_name": "Jane Smith",
+    "author_title": "Senior Consultant",
+    "author_email": "jane@acmeconsulting.com",
+    "author_phone": "(555) 123-4567",
+
+    "client_name": "John Doe",
+    "client_company": "Doe Industries",
+
+    "proposal_title": "Digital Transformation Strategy Proposal",
+    "date": "March 14, 2026",
+
+    "executive_summary": "Acme Consulting is pleased to present this proposal for a comprehensive digital transformation strategy for Doe Industries. Our approach combines proven methodologies with innovative solutions to modernize your operations, improve efficiency, and drive sustainable growth.",
+
+    "project_background": "Doe Industries has experienced significant growth over the past five years, and current systems are struggling to keep pace with demand. This proposal outlines a phased approach to modernize these systems.",
+
+    "objectives": [
+        "Audit existing IT infrastructure and identify improvement areas",
+        "Design a scalable cloud-based architecture",
+        "Migrate critical business applications to the new platform",
+        "Train staff on new systems and workflows"
+    ],
+
+    "phases": [
+        {
+            "name": "Phase 1: Discovery",
+            "description": "A thorough audit of your current systems, workflows, and pain points.",
+            "deliverables": [
+                "Current-state assessment report",
+                "Gap analysis document"
+            ],
+            "timeline_summary": "Audit and gap analysis",
+            "duration": "3 weeks"
+        },
+        {
+            "name": "Phase 2: Design",
+            "description": "Design the target-state architecture and create an implementation roadmap.",
+            "deliverables": [
+                "Architecture blueprint",
+                "Implementation roadmap"
+            ],
+            "timeline_summary": "Architecture and planning",
+            "duration": "4 weeks"
+        },
+        {
+            "name": "Phase 3: Implementation",
+            "description": "Execute the migration and deployment in iterative sprints.",
+            "deliverables": [
+                "Migrated applications",
+                "Deployment documentation"
+            ],
+            "timeline_summary": "Build and deploy",
+            "duration": "8 weeks"
+        }
+    ],
+    "total_duration": "15 weeks",
+
+    "pricing": [
+        {"description": "Phase 1: Discovery", "cost": "$12,000"},
+        {"description": "Phase 2: Design", "cost": "$18,000"},
+        {"description": "Phase 3: Implementation", "cost": "$45,000"}
+    ],
+    "total_cost": "$75,000",
+    "payment_terms": "Payment is due within 15 business days of each phase completion.",
+
+    "terms_and_conditions": [
+        "This proposal is valid for 30 days from the date of issue.",
+        "Either party may terminate with 30 days written notice.",
+        "Scope changes require a documented change order."
+    ],
+
+    "about_us": "Acme Consulting is a boutique technology consultancy with over 15 years of experience helping mid-market companies navigate digital transformation."
+}
